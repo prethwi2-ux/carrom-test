@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrom Aim Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d0f14">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Carrom Trajectory <span>Studio</span></h1>
+            <p>Interactive Physics Study & Prediction Tool</p>
+        </header>
+
+        <main>
+            <div class="canvas-wrapper">
+                <canvas id="boardCanvas"></canvas>
+                <div class="overlay-ui">
+                    <div class="status-badge">Simulation Active</div>
+                </div>
+            </div>
+
+            <aside class="controls">
+                <div class="control-group">
+                    <h3>Simulation Settings</h3>
+                    <div class="control-item">
+                        <label>Max Bounces</label>
+                        <input type="range" id="bounceRange" min="1" max="5" value="3">
+                        <span id="bounceValue">3</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Visuals</h3>
+                    <div class="control-item">
+                        <label>Laser Intensity</label>
+                        <input type="range" id="intensityRange" min="1" max="10" value="5">
+                    </div>
+                    <div class="control-item">
+                        <label>Show Target Path</label>
+                        <input type="checkbox" id="showTargetPath" checked>
+                    </div>
+                </div>
+
+                <div class="instructions">
+                    <p><strong>Drag</strong> the striker or coins to reposition them.</p>
+                    <p><strong>Hover</strong> around the striker to reveal the prediction laser.</p>
+                </div>
+
+                <button id="resetBoard" class="btn-primary">Reset Positions</button>
+            </aside>
+        </main>
+
+        <footer>
+            <p>Educational Simulation &copy; 2026</p>
+        </footer>
+    </div>
+
+    <script type="module" src="simulator.js"></script>
+</body>
+
+</html>
